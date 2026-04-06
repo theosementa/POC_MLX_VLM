@@ -10,10 +10,28 @@
 		D9F7DC382F83E65E002D0ED6 /* POC_MLX_VLM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = POC_MLX_VLM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D9F7DC482F83E79B002D0ED6 /* Exceptions for "Modules" folder in "POC_MLX_VLM" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ArtificialIntelligence,
+			);
+			target = D9F7DC372F83E65E002D0ED6 /* POC_MLX_VLM */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D9F7DC3A2F83E65E002D0ED6 /* POC_MLX_VLM */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = POC_MLX_VLM;
+			sourceTree = "<group>";
+		};
+		D9F7DC462F83E771002D0ED6 /* Modules */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D9F7DC482F83E79B002D0ED6 /* Exceptions for "Modules" folder in "POC_MLX_VLM" target */,
+			);
+			path = Modules;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +51,7 @@
 			isa = PBXGroup;
 			children = (
 				D9F7DC3A2F83E65E002D0ED6 /* POC_MLX_VLM */,
+				D9F7DC462F83E771002D0ED6 /* Modules */,
 				D9F7DC392F83E65E002D0ED6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -62,6 +81,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				D9F7DC3A2F83E65E002D0ED6 /* POC_MLX_VLM */,
+				D9F7DC462F83E771002D0ED6 /* Modules */,
 			);
 			name = POC_MLX_VLM;
 			packageProductDependencies = (
