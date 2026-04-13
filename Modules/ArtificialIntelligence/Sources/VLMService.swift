@@ -12,21 +12,21 @@ import MLXLMCommon
 import UIKit
 
 @MainActor @Observable
-final class VLMService {
-    
+public final class VLMService {
+
     public var downloadProgress: Int = 0
     public var isRunning: Bool = false
-    
+    public var streamingOutput: String = ""
+
     public var selectedModel: ModelOption = .qwen3_4b_4bit
     private let parameters: GenerateParameters = GenerateParameters(temperature: 0.2)
-    
+
     private var modelContext: ModelContext? = nil
-    private var streamingOutput: String = ""
-    
-    init() {
+
+    public init() {
         setGPUCacheLimit()
     }
-    
+
 }
 
 // MARK: - Computed variables
@@ -56,17 +56,21 @@ extension VLMService {
     }
     
     public func generateResponse(uiImage: UIImage) async {
-        guard let modelContext, !isRunning, let ciImage = uiImage.ciImage else { return }
+        guard let modelContext, !isRunning else { return }
+        guard let ciImage = CIImage(image: uiImage) else { return }
 
         isRunning = true
-        
+        streamingOutput = ""
+
+        defer { isRunning = false }
+
         do {
             let lmInput = try await modelContext.processor.prepare(
                 input: UserInput(
                     chat: [
                         Chat.Message(
                             role: .user,
-                            content: "",
+                            content: "Describe the main subject of this photo.",
                             images: [
                                 .ciImage(ciImage)
                             ]
@@ -74,14 +78,14 @@ extension VLMService {
                     ]
                 )
             )
-            
+
             let stream = try MLXLMCommon.generate(
                 input: lmInput,
                 cache: nil,
                 parameters: parameters,
                 context: modelContext
             )
-            
+
             var output = ""
             for await generation in stream {
                 if let chunk = generation.chunk {
@@ -90,8 +94,12 @@ extension VLMService {
                 }
             }
         } catch {
-            
+            streamingOutput = "Erreur: \(error.localizedDescription)"
         }
+    }
+
+    public func reset() {
+        streamingOutput = ""
     }
     
 }

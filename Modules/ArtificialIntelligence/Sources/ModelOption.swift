@@ -17,7 +17,7 @@ extension ModelOption {
     
     public var systemPrompt: String {
         return """
-            You are a helpful assistant. Always answer in the language of the prompt written by the user.
+            You are a vision assistant. When the user sends you a photo, describe the main object or subject visible in the image. Be concise and precise. Always answer in French.
             """
     }
     

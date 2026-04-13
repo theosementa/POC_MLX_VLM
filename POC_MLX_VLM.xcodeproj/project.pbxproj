@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D9F7DC4C2F83ECC6002D0ED6 /* ArtificialIntelligence in Frameworks */ = {isa = PBXBuildFile; productRef = D9F7DC4B2F83ECC6002D0ED6 /* ArtificialIntelligence */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		D9F7DC382F83E65E002D0ED6 /* POC_MLX_VLM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = POC_MLX_VLM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -41,6 +45,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D9F7DC4C2F83ECC6002D0ED6 /* ArtificialIntelligence in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +57,7 @@
 			children = (
 				D9F7DC3A2F83E65E002D0ED6 /* POC_MLX_VLM */,
 				D9F7DC462F83E771002D0ED6 /* Modules */,
+				D9F7DC4A2F83ECC6002D0ED6 /* Frameworks */,
 				D9F7DC392F83E65E002D0ED6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -62,6 +68,13 @@
 				D9F7DC382F83E65E002D0ED6 /* POC_MLX_VLM.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		D9F7DC4A2F83ECC6002D0ED6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -85,6 +98,7 @@
 			);
 			name = POC_MLX_VLM;
 			packageProductDependencies = (
+				D9F7DC4B2F83ECC6002D0ED6 /* ArtificialIntelligence */,
 			);
 			productName = POC_MLX_VLM;
 			productReference = D9F7DC382F83E65E002D0ED6 /* POC_MLX_VLM.app */;
@@ -266,6 +280,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = POC_MLX_VLM/POC_MLX_VLM.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8TMMB69WBG;
@@ -274,6 +289,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Cette app utilise la caméra pour prendre des photos et les analyser avec l'IA.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -311,6 +327,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = POC_MLX_VLM/POC_MLX_VLM.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8TMMB69WBG;
@@ -319,6 +336,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Cette app utilise la caméra pour prendre des photos et les analyser avec l'IA.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -373,6 +391,13 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D9F7DC4B2F83ECC6002D0ED6 /* ArtificialIntelligence */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ArtificialIntelligence;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D9F7DC302F83E65E002D0ED6 /* Project object */;
 }
